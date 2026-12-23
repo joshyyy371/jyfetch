@@ -79,15 +79,15 @@ cli_override=""
 read_ascii() {
     color_num="$1"
     case "$color_num" in
-        0) THEME_COLOR='\033[1;90m' ;; # Black/Gray
-        1) THEME_COLOR='\033[1;31m' ;; # Red
-        2) THEME_COLOR='\033[1;32m' ;; # Green
-        3) THEME_COLOR='\033[1;33m' ;; # Yellow
-        4) THEME_COLOR='\033[1;34m' ;; # Blue
-        5) THEME_COLOR='\033[1;35m' ;; # Purple
-        6) THEME_COLOR='\033[1;36m' ;; # Cyan
-        7) THEME_COLOR='\033[1;39m' ;; # White/Foreground
-        *) THEME_COLOR='\033[1;39m' ;; # Also White/Foreground
+        0) THEME_COLOR=$(printf '\033[1;90m') ;; # Black/Gray
+        1) THEME_COLOR=$(printf '\033[1;31m') ;; # Red
+        2) THEME_COLOR=$(printf '\033[1;32m') ;; # Green
+        3) THEME_COLOR=$(printf '\033[1;33m') ;; # Yellow
+        4) THEME_COLOR=$(printf '\033[1;34m') ;; # Blue
+        5) THEME_COLOR=$(printf '\033[1;35m') ;; # Purple
+        6) THEME_COLOR=$(printf '\033[1;36m') ;; # Cyan
+        7) THEME_COLOR=$(printf '\033[1;39m') ;; # White/Foreground
+        *) THEME_COLOR=$(printf '\033[1;39m') ;; # Also White/Foreground
     esac
 }
 
@@ -558,7 +558,7 @@ fi
 USER_NAME="${USER:-$(whoami 2>/dev/null || echo "user")}"
 HOST_NAME="${HOSTNAME:-$(hostname 2>/dev/null || echo "localhost")}"
 
-RESET="\033[0m"
+RESET=$(printf '\033[0m')
 
 # Parse configuration file
 cfg_logo_type="auto"
@@ -690,7 +690,7 @@ for mod in $modules; do
             color_row=""
             c=1
             while [ "$c" -le 6 ]; do
-                color_row="${color_row}\033[3${c}m▄▄▄\033[0m"
+                color_row="${color_row}$(printf '\033[3%sm▄▄▄\033[0m' "$c")"
                 c=$((c + 1))
             done
             add_line "$color_row"
@@ -789,4 +789,4 @@ END {
 }')
 
 # the final render
-{ printf '%b\n' "$padded_logo"; printf -- '---\n'; printf '%b\n' "$info_output"; } | awk '/^---$/{f=1;next}!f{l[++n]=$0;next}{r[++m]=$0}END{for(i=1;i<=(n>m?n:m);i++)print l[i] r[i]}'
+{ printf '%s\n' "$padded_logo"; printf -- '---\n'; printf '%s\n' "$info_output"; } | awk '/^---$/{f=1;next}!f{l[++n]=$0;next}{r[++m]=$0}END{for(i=1;i<=(n>m?n:m);i++)print l[i] r[i]}'
