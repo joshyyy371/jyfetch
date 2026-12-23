@@ -122,6 +122,19 @@ EOF
 EOF
 )
             ;;
+        [Dd]erive)
+            read_ascii 1
+            LOGO_RAW=$(cat << 'EOF'
+  .'-
+Z/ / \
+ZL L./
+ /''|
+/b__b
+| ||
+|_b_b
+EOF
+)
+            ;;
         [Aa]rch)
             read_ascii 6
             LOGO_RAW=$(cat << 'EOF'
@@ -275,7 +288,7 @@ EOF
 EOF
 )
             ;;
-        anti[Xx])
+        [Aa]nti[Xx])
             read_ascii 7
             LOGO_RAW=$(cat << 'EOF'
       ____
