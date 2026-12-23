@@ -22,7 +22,7 @@ if [ ! -f "$CONFIG_FILE" ]; then
     // 4 - Blue
     // 5 - Pink
     // 6 - Cyan
-    // 7 - White
+    // 7 - White / Foreground
   },
   "modules": [
     "title",
@@ -86,8 +86,8 @@ read_ascii() {
         4) THEME_COLOR='\033[1;34m' ;; # Blue
         5) THEME_COLOR='\033[1;35m' ;; # Purple
         6) THEME_COLOR='\033[1;36m' ;; # Cyan
-        7) THEME_COLOR='\033[1;37m' ;; # White
-        *) THEME_COLOR='\033[1;37m' ;; # Default White
+        7) THEME_COLOR='\033[1;39m' ;; # White/Foreground
+        *) THEME_COLOR='\033[1;39m' ;; # Also White/Foreground
     esac
 }
 
@@ -450,7 +450,7 @@ while [ "$#" -gt 0 ]; do
                 printf '%s\n' "$LOGO_RAW" | awk -v def_col="$THEME_COLOR" -v reset="$RESET" '
                 BEGIN {
                     c[0] = "\033[90m"; c[1] = "\033[31m"; c[2] = "\033[32m"; c[3] = "\033[33m";
-                    c[4] = "\033[34m"; c[5] = "\033[35m"; c[6] = "\033[36m"; c[7] = "\033[37m";
+                    c[4] = "\033[34m"; c[5] = "\033[35m"; c[6] = "\033[36m"; c[7] = "\033[39m";
                     current_color = def_col;
                 }
                 {
@@ -508,11 +508,24 @@ while [ "$#" -gt 0 ]; do
 done
 
 # gathers system stats
-if [ -f /etc/os-release ]; then
+kernel_name=$(uname -s)
+
+if [ "$kernel_name" = "Linux" ] && [ -f /etc/os-release ]; then
     . /etc/os-release
     OS_NAME="${PRETTY_NAME:-$NAME}"
+
+elif [ "$kernel_name" = "FreeBSD" ]; then
+    OS_NAME="FreeBSD $(freebsd-version 2>/dev/null || uname -r)"
+
+elif [ "$kernel_name" = "OpenBSD" ]; then
+    [ -f /etc/version ] && os_ver=$(cat /etc/version) || os_ver=$(uname -r)
+    OS_NAME="OpenBSD $os_ver"
+
+elif [ "$kernel_name" = "NetBSD" ]; then
+    [ -f /etc/netbsd-release ] && OS_NAME=$(cat /etc/netbsd-release) || OS_NAME="NetBSD $(uname -r)"
+
 else
-    OS_NAME="Operating System"
+    OS_NAME="$kernel_name $(uname -r)"
 fi
 
 KERNEL=$(uname -r)
@@ -719,7 +732,7 @@ info_output="$info_lines"
 padded_logo=$(printf '%s\n' "$logo_raw" | awk -v def_col="$THEME_COLOR" -v reset="$RESET" -v num_modules="$num_modules" '
 BEGIN {
     c[0] = "\033[90m"; c[1] = "\033[31m"; c[2] = "\033[32m"; c[3] = "\033[33m";
-    c[4] = "\033[34m"; c[5] = "\033[35m"; c[6] = "\033[36m"; c[7] = "\033[37m";
+    c[4] = "\033[34m"; c[5] = "\033[35m"; c[6] = "\033[36m"; c[7] = "\033[39m";
     current_color = def_col;
 }
 {
