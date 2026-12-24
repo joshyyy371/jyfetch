@@ -31,7 +31,7 @@ and looks like this when first generated:
 }
 ```
 # BEWARE!
-parts of this project are AI assisted, like the BSD detection and module compatibility outside of Linux.<br>
+parts of this project are AI assisted, particularly the BSD detection and module compatibility outside of Linux.<br>
 "do not use this 'slop' if you're an Anti-AI folk!"
 
 # Compatibility
