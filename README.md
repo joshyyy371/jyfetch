@@ -42,6 +42,7 @@ FreeBSD (regularly tested)<br>
 
 Theoretically supported -
 Android (previously tested, not recently verified)
+HDXI (previously tested, wont be recently verified)
 Puppy Linux (previously tested, not recently verified)
 Any Linux Distro
 
