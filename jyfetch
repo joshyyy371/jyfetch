@@ -456,7 +456,7 @@ EOF
 )
             ;;
 # DE / WM logos - ^^
-        [Cc]rux | *)
+        [Cc]rux)
             read_ascii 4
             LOGO_RAW=$(cat << 'EOF'
 {c4}    ___
@@ -466,6 +466,17 @@ EOF
 {c4} ( {c7}/  \{c4} /|
 {c3}_{c4}/\{c7} __){c4}/{c3}_{c4})
 {c3}\/{c4}-____{c3}\/
+EOF
+)
+            ;;
+        *)
+            read_ascii 7
+            LOGO_RAW=$(cat << 'EOF'
+   |        
+   |,  .   /
+   ||  |  /
+`--'`--| /
+    `--'
 EOF
 )
             ;;
