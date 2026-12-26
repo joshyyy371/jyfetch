@@ -38,21 +38,14 @@ parts of this project are AI assisted, particularly the BSD detection and module
 ```text
 Supported -
 NixOS (always tested)
-FreeBSD (regularly tested)<br>
+FreeBSD (previously tested)
+Dérive (tested by davy)
 
 Theoretically supported -
 Android (previously tested, not recently verified)
 HDXI (previously tested, wont be recently verified)
 Puppy Linux (previously tested, not recently verified)
 Any Linux Distro
-
-I guess -
-OpenBSD
-NetBSD
-Derive Linux
-
-I DOUBT IT -
-plan9
 
 note: compatibility may vary due to dependencies
 ```
